@@ -1,4 +1,4 @@
-const CACHE = '51music-v10-vinyl';
+const CACHE = '51music-v11-responsive-logo';
 const ASSETS = [
   'index.html',
   'songs.html',
