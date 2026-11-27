@@ -443,12 +443,13 @@
             background: linear-gradient(115deg, transparent 20%, #ff71c92b 49%, transparent 70%);
             animation: sweep 9s ease-in-out infinite alternate;
         }
-        .hero-copy { position: relative; z-index: 1; min-width: 0; }
+        .hero-copy { position: relative; z-index: 1; min-width: 0; container-type: inline-size; }
         .rec-row { margin-bottom: 20px; }
-        .rec-dot { width: 8px; height: 8px; box-shadow: 0 0 17px var(--red); }
+        .rec-dot { width: 10px; height: 10px; background: #ff405d; box-shadow: 0 0 16px #ff405d9c; }
         .rec-label { color: #e5c9fb; font-size: .88rem; letter-spacing: .16em; text-transform: uppercase; }
         .logo {
-            font: 800 clamp(3.4rem, 9vw, 8.45rem)/.98 Unbounded, sans-serif;
+            font: 800 min(5.25rem, 11vw)/1.06 Unbounded, sans-serif;
+            font-size: min(19cqi, 8.45rem);
             letter-spacing: -.085em;
             background: linear-gradient(105deg,#fff 8%,#f6d9ff 38%,#ec9cf3 68%,#b19cff);
             color: transparent;
@@ -593,7 +594,6 @@
         @media (max-width: 700px) {
             .hero-label { grid-template-columns: 1fr; gap: 22px; min-height: 0; border-radius: 22px; }
             .hero-art { width: min(80%, 310px); margin-bottom: 10px; }
-            .logo { font-size: clamp(2.55rem, 11vw, 5.5rem); }
             .album-card h3 { font-size: clamp(.8rem, 3.5vw, 1.25rem); }
             .album-card p { font-size: .9rem; }
         }
@@ -609,7 +609,7 @@
         <div id="view-list" class="view">
             <header class="hero-label">
                 <div class="hero-copy">
-                    <div class="rec-row"><span class="rec-dot"></span><span class="rec-label">51Invalidov</span></div>
+                    <div class="rec-row"><span class="rec-dot"></span><span class="rec-label">Я обосрался</span></div>
                     <h1 class="logo">51music</h1>
                     <p class="tagline">музыка еееееее</p>
                     <div class="hero-actions">
