@@ -490,6 +490,36 @@
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
+
+        /* Food and belly stickers printed throughout the sleeve. */
+        .zine-stamp {
+            display: inline-grid; place-items: center; min-height: 29px; padding: 4px 9px;
+            color: #491e13; background: #fff1ce; border: 1px solid currentColor;
+            box-shadow: 1px 2px #3c2217; font: 400 .74rem/1 'Russo One', sans-serif;
+            white-space: nowrap;
+        }
+        .kfc-stamp { background: #bd2428; color: #fff7dc; border-radius: 4px; rotate: -5deg; }
+        .king-stamp { background: #ffbd4d; border-radius: 50% 50% 44% 44%; rotate: 5deg; }
+        .fat-stamp { background: #ffdc64; border-radius: 35% 55% 34% 53%; rotate: -9deg; }
+        .basket-sticker { position: relative; display: grid; place-items: end center; width: 44px; aspect-ratio: .92; }
+        .basket-paper {
+            z-index: 1; display: grid; place-items: center; width: 100%; height: 68%;
+            clip-path: polygon(0 0,100% 0,84% 100%,16% 100%);
+            background: repeating-linear-gradient(90deg,#bb2529 0 16%,#fff0d0 16% 34%);
+            color: #fff4d5; text-shadow: 1px 1px #581a11, -1px -1px #581a11;
+            font: 400 .7em/1 'Russo One',sans-serif;
+        }
+        .basket-chicken { position: absolute; top: 0; left: 24%; font: .65em/1 'Segoe UI Emoji','Apple Color Emoji',sans-serif; rotate: -30deg; }
+        .hero-art > .basket-sticker { position: absolute; top: 1%; left: 2%; width: 27%; font-size: clamp(19px,4vw,48px); rotate: -13deg; }
+        .hero-art > .king-stamp { position: absolute; right: 0; top: 48%; }
+        .hero-art > .fat-stamp { position: absolute; left: 33%; bottom: 6%; }
+        .snack-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 16px; }
+        .snack-strip .belly-sticker { position: relative; inset: auto; width: 43px; flex: 0 0 auto; }
+        .snack-strip .basket-sticker { font-size: 21px; }
+        .album-card .snack-strip { gap: 5px; margin-top: 10px; }
+        .album-card .zine-stamp { font-size: .68rem; }
+        .cassette-insert > .snack-strip { border-bottom: 1px dashed #b77d53; margin: 0 0 20px; padding-bottom: 12px; }
+        .mini-cover { box-shadow: 2px 2px #ac2f2a, 4px 4px #e8ad44; }
     </style>
 </head>
 <body>
@@ -513,6 +543,9 @@
                     <span class="snack-sticker burger-sticker">🍔</span>
                     <span class="snack-sticker fries-sticker">🍟</span>
                     <span class="belly-sticker"></span>
+                    <span class="basket-sticker" aria-hidden="true"><span class="basket-chicken">🍗</span><span class="basket-paper">KFC</span></span>
+                    <span class="zine-stamp king-stamp">Burger King</span>
+                    <span class="zine-stamp fat-stamp">ЖИР</span>
                 </div>
             </header>
             <div id="albumLibrary" tabindex="-1"></div><div id="albumDetail"></div><div class="song-list" id="songList"></div>
@@ -667,13 +700,13 @@
             document.getElementById('songList').innerHTML = '';
             if (!album) {
                 detail.innerHTML = '';
-                library.innerHTML = '<h2 class="library-heading">Альбомы</h2><div class="album-grid">' + ALBUMS.map(a => `<a class="album-card" href="#album/${a.id}"><span class="album-art"><img src="${a.cover}" alt=""></span><h3>${a.title}</h3><p>${a.type} · ${SONGS.filter(s => s.album === a.id).length} треков</p></a>`).join('') + '</div>';
+                library.innerHTML = '<h2 class="library-heading">Альбомы</h2><div class="album-grid">' + ALBUMS.map(a => `<a class="album-card" href="#album/${a.id}"><span class="album-art"><img src="${a.cover}" alt=""></span><div class="snack-strip" aria-hidden="true">${a.id === 'kilotonna' ? '<span class="basket-sticker" aria-hidden="true"><span class="basket-chicken">🍗</span><span class="basket-paper">KFC</span></span>'+ '<span class="zine-stamp fat-stamp">ЖИР</span>' : '<span class="zine-stamp king-stamp">Burger King</span>'}</div><h3>${a.title}</h3><p>${a.type} · ${SONGS.filter(s => s.album === a.id).length} треков</p></a>`).join('') + '</div>';
                 return;
             }
             library.innerHTML = '';
             const tracks = SONGS.filter(s => s.album === album.id);
             document.title = album.title + ' — 51music';
-            detail.innerHTML = `<a class="rewind-link" href="#">◀◀ все альбомы</a><div class="album-header"><img src="${album.cover}" alt="Обложка: ${album.title}"><div><span class="track-genre">${album.type}</span><h2>${album.title}</h2><p>51Invalidov · ${tracks.length} треков</p><button class="album-play" type="button">▶ Слушать альбом</button></div></div>`;
+            detail.innerHTML = `<a class="rewind-link" href="#">◀◀ все альбомы</a><div class="album-header"><img src="${album.cover}" alt="Обложка: ${album.title}"><div><span class="track-genre">${album.type}</span><h2>${album.title}</h2><p>51Invalidov · ${tracks.length} треков</p><button class="album-play" type="button">▶ Слушать альбом</button><div class="snack-strip" aria-hidden="true"><span class="belly-sticker"></span><span class="basket-sticker" aria-hidden="true"><span class="basket-chicken">🍗</span><span class="basket-paper">KFC</span></span><span class="zine-stamp fat-stamp">ЖИР</span><span class="zine-stamp kfc-stamp">KFC</span><span class="zine-stamp king-stamp">Burger King</span></div></div></div>`;
             detail.querySelector('button').addEventListener('click', () => {
                 pendingAutoplay = true;
                 location.hash = 'song/' + tracks[0].id;
@@ -729,6 +762,7 @@
 
             document.getElementById('songCard').innerHTML = `
                 <div class="cassette-insert">
+                    <div class="snack-strip" aria-hidden="true"><span class="belly-sticker"></span><span class="basket-sticker" aria-hidden="true"><span class="basket-chicken">🍗</span><span class="basket-paper">KFC</span></span><span class="zine-stamp fat-stamp">ЖИР</span><span class="zine-stamp kfc-stamp">KFC</span><span class="zine-stamp king-stamp">Burger King</span></div>
                     <div class="top-row">
                         <div class="insert-photo">
                             <img src="${cover}" alt="${song.title}" class="cover-img" onerror="this.src='${FALLBACK_SVG_400}'">
