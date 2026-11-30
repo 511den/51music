@@ -501,24 +501,18 @@
         .kfc-stamp { background: #bd2428; color: #fff7dc; border-radius: 4px; rotate: -5deg; }
         .king-stamp { background: #ffbd4d; border-radius: 50% 50% 44% 44%; rotate: 5deg; }
         .fat-stamp { background: #ffdc64; border-radius: 35% 55% 34% 53%; rotate: -9deg; }
-        .basket-sticker { position: relative; display: grid; place-items: end center; width: 44px; aspect-ratio: .92; }
-        .basket-paper {
-            z-index: 1; display: grid; place-items: center; width: 100%; height: 68%;
-            clip-path: polygon(0 0,100% 0,84% 100%,16% 100%);
-            background: repeating-linear-gradient(90deg,#bb2529 0 16%,#fff0d0 16% 34%);
-            color: #fff4d5; text-shadow: 1px 1px #581a11, -1px -1px #581a11;
-            font: 400 .7em/1 'Russo One',sans-serif;
-        }
-        .basket-chicken { position: absolute; top: 0; left: 24%; font: .65em/1 'Segoe UI Emoji','Apple Color Emoji',sans-serif; rotate: -30deg; }
-        .hero-art > .basket-sticker { position: absolute; top: 1%; left: 2%; width: 27%; font-size: clamp(19px,4vw,48px); rotate: -13deg; }
-        .hero-art > .king-stamp { position: absolute; right: 0; top: 48%; }
-        .hero-art > .fat-stamp { position: absolute; left: 33%; bottom: 6%; }
-        .snack-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 16px; }
-        .snack-strip .belly-sticker { position: relative; inset: auto; width: 43px; flex: 0 0 auto; }
-        .snack-strip .basket-sticker { font-size: 21px; }
-        .album-card .snack-strip { gap: 5px; margin-top: 10px; }
-        .album-card .zine-stamp { font-size: .68rem; }
-        .cassette-insert > .snack-strip { border-bottom: 1px dashed #b77d53; margin: 0 0 20px; padding-bottom: 12px; }
+
+        .hero-label > .snack-sticker { width: clamp(40px, 6vw, 75px); font-size: clamp(24px, 4vw, 52px); pointer-events: none; }
+        .hero-label > .fries-sticker { left: auto; right: 12px; top: 10px; bottom: auto; }
+        .hero-copy > .fat-stamp { display: table; margin-top: 21px; margin-left: 8px; }
+        .album-card .album-stamp { position: absolute; right: 18px; bottom: 16px; pointer-events: none; }
+        .album-card { padding-bottom: 57px; }
+        .album-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+        .album-photo { position: relative; }
+        .album-photo > .belly-sticker { width: 45%; right: -6px; bottom: -7px; }
+        .album-header .album-mark { display: table; margin: 0 0 13px; }
+        .insert-photo > .kfc-stamp { position: absolute; right: -6px; bottom: 10px; }
+        .track-info > .fat-stamp { align-self: flex-start; margin: 15px 5px 4px; }
         .mini-cover { box-shadow: 2px 2px #ac2f2a, 4px 4px #e8ad44; }
     </style>
 </head>
@@ -527,6 +521,7 @@
     <div class="container">
         <div id="view-list" class="view">
             <header class="hero-label">
+                <span class="snack-sticker fries-sticker " aria-hidden="true">🍟</span>
                 <div class="hero-copy">
                     <div class="rec-row"><span class="rec-dot"></span><span class="rec-label">Я обосрался</span></div>
                     <h1 class="logo">51music</h1>
@@ -535,17 +530,14 @@
                         <a href="#albumLibrary" class="browse-albums">Смотреть альбомы</a>
                         <a href="https://soundcloud.com/denis-invalidov" target="_blank" rel="noopener" class="profile-sticker">SoundCloud</a>
                     </div>
+                    <span class="zine-stamp fat-stamp " aria-hidden="true">ЖИР</span>
                 </div>
                 <div class="hero-art" aria-hidden="true">
                     <div class="hero-cassette">
                         <div class="cassette-window"><span class="cassette-wheel"></span><span class="cassette-wheel"></span></div>
                     </div>
                     <span class="snack-sticker burger-sticker">🍔</span>
-                    <span class="snack-sticker fries-sticker">🍟</span>
                     <span class="belly-sticker"></span>
-                    <span class="basket-sticker" aria-hidden="true"><span class="basket-chicken">🍗</span><span class="basket-paper">KFC</span></span>
-                    <span class="zine-stamp king-stamp">Burger King</span>
-                    <span class="zine-stamp fat-stamp">ЖИР</span>
                 </div>
             </header>
             <div id="albumLibrary" tabindex="-1"></div><div id="albumDetail"></div><div class="song-list" id="songList"></div>
@@ -700,13 +692,13 @@
             document.getElementById('songList').innerHTML = '';
             if (!album) {
                 detail.innerHTML = '';
-                library.innerHTML = '<h2 class="library-heading">Альбомы</h2><div class="album-grid">' + ALBUMS.map(a => `<a class="album-card" href="#album/${a.id}"><span class="album-art"><img src="${a.cover}" alt=""></span><div class="snack-strip" aria-hidden="true">${a.id === 'kilotonna' ? '<span class="basket-sticker" aria-hidden="true"><span class="basket-chicken">🍗</span><span class="basket-paper">KFC</span></span>'+ '<span class="zine-stamp fat-stamp">ЖИР</span>' : '<span class="zine-stamp king-stamp">Burger King</span>'}</div><h3>${a.title}</h3><p>${a.type} · ${SONGS.filter(s => s.album === a.id).length} треков</p></a>`).join('') + '</div>';
+                library.innerHTML = '<div class="album-heading"><h2 class="library-heading">Альбомы</h2><span class="zine-stamp king-stamp " aria-hidden="true">Burger King</span></div><div class="album-grid">' + ALBUMS.map(a => `<a class="album-card" href="#album/${a.id}"><span class="album-art"><img src="${a.cover}" alt=""></span>${a.id === 'kilotonna' ? '<span class="zine-stamp kfc-stamp album-stamp" aria-hidden="true">KFC</span>' : '<span class="zine-stamp fat-stamp album-stamp" aria-hidden="true">ЖИР</span>'} <h3>${a.title}</h3><p>${a.type} · ${SONGS.filter(s => s.album === a.id).length} треков</p></a>`).join('') + '</div>';
                 return;
             }
             library.innerHTML = '';
             const tracks = SONGS.filter(s => s.album === album.id);
             document.title = album.title + ' — 51music';
-            detail.innerHTML = `<a class="rewind-link" href="#">◀◀ все альбомы</a><div class="album-header"><img src="${album.cover}" alt="Обложка: ${album.title}"><div><span class="track-genre">${album.type}</span><h2>${album.title}</h2><p>51Invalidov · ${tracks.length} треков</p><button class="album-play" type="button">▶ Слушать альбом</button><div class="snack-strip" aria-hidden="true"><span class="belly-sticker"></span><span class="basket-sticker" aria-hidden="true"><span class="basket-chicken">🍗</span><span class="basket-paper">KFC</span></span><span class="zine-stamp fat-stamp">ЖИР</span><span class="zine-stamp kfc-stamp">KFC</span><span class="zine-stamp king-stamp">Burger King</span></div></div></div>`;
+            detail.innerHTML = `<a class="rewind-link" href="#">◀◀ все альбомы</a><div class="album-header"><div class="album-photo"><img src="${album.cover}" alt="Обложка: ${album.title}"><span class="belly-sticker " aria-hidden="true"></span></div><div><span class="zine-stamp king-stamp album-mark" aria-hidden="true">Burger King</span><span class="track-genre">${album.type}</span><h2>${album.title}</h2><p>51Invalidov · ${tracks.length} треков</p><button class="album-play" type="button">▶ Слушать альбом</button></div></div>`;
             detail.querySelector('button').addEventListener('click', () => {
                 pendingAutoplay = true;
                 location.hash = 'song/' + tracks[0].id;
@@ -762,14 +754,16 @@
 
             document.getElementById('songCard').innerHTML = `
                 <div class="cassette-insert">
-                    <div class="snack-strip" aria-hidden="true"><span class="belly-sticker"></span><span class="basket-sticker" aria-hidden="true"><span class="basket-chicken">🍗</span><span class="basket-paper">KFC</span></span><span class="zine-stamp fat-stamp">ЖИР</span><span class="zine-stamp kfc-stamp">KFC</span><span class="zine-stamp king-stamp">Burger King</span></div>
+                    
                     <div class="top-row">
                         <div class="insert-photo">
+                            <span class="zine-stamp kfc-stamp " aria-hidden="true">KFC</span>
                             <img src="${cover}" alt="${song.title}" class="cover-img" onerror="this.src='${FALLBACK_SVG_400}'">
                             <span class="washi-tape tape-tl"></span>
                             <span class="washi-tape tape-br"></span>
                         </div>
                         <div class="track-info">
+                            <span class="zine-stamp fat-stamp " aria-hidden="true">ЖИР</span>
                             <a class="track-genre" href="#album/${song.album}">${song.album === 'kilotonna' ? 'КИЛОТОННА' : 'Синглы'}</a>
                             <h2 class="track-title">${song.title}</h2>
                             <div class="play-count" id="playCount">${plays > 0 ? 'прослушано ' + plays + ' раз' : ''}</div>
