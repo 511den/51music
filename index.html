@@ -502,14 +502,17 @@
         .king-stamp { background: #ffbd4d; border-radius: 50% 50% 44% 44%; rotate: 5deg; }
         .fat-stamp { background: #ffdc64; border-radius: 35% 55% 34% 53%; rotate: -9deg; }
 
-        .hero-label > .snack-sticker { width: clamp(40px, 6vw, 75px); font-size: clamp(24px, 4vw, 52px); pointer-events: none; }
-        .hero-label > .fries-sticker { left: auto; right: 12px; top: 10px; bottom: auto; }
+        .hero-art > .burger-sticker { top: 11%; right: 12%; width: 27%; }
+        .hero-art > .fries-sticker { left: 16%; bottom: 15%; width: 23%; }
+        .hero-art > .belly-sticker { right: 19%; bottom: 8%; width: 29%; }
+        .hero-art > .snack-sticker { font-size: clamp(22px, 5vw, 64px); }
         .hero-copy > .fat-stamp { display: table; margin-top: 21px; margin-left: 8px; }
         .album-card .album-stamp { position: absolute; right: 18px; bottom: 16px; pointer-events: none; }
         .album-card { padding-bottom: 57px; }
         .album-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
-        .album-photo { position: relative; }
-        .album-photo > .belly-sticker { width: 45%; right: -6px; bottom: -7px; }
+        .album-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 13px; }
+        .album-marks > .belly-sticker { position: relative; inset: auto; width: 45px; }
+        .album-header .album-marks > .album-mark { margin: 0; }
         .album-header .album-mark { display: table; margin: 0 0 13px; }
         .insert-photo > .kfc-stamp { position: absolute; right: -6px; bottom: 10px; }
         .track-info > .fat-stamp { align-self: flex-start; margin: 15px 5px 4px; }
@@ -521,7 +524,7 @@
     <div class="container">
         <div id="view-list" class="view">
             <header class="hero-label">
-                <span class="snack-sticker fries-sticker " aria-hidden="true">🍟</span>
+
                 <div class="hero-copy">
                     <div class="rec-row"><span class="rec-dot"></span><span class="rec-label">Я обосрался</span></div>
                     <h1 class="logo">51music</h1>
@@ -533,6 +536,7 @@
                     <span class="zine-stamp fat-stamp " aria-hidden="true">ЖИР</span>
                 </div>
                 <div class="hero-art" aria-hidden="true">
+                    <span class="snack-sticker fries-sticker " aria-hidden="true">🍟</span>
                     <div class="hero-cassette">
                         <div class="cassette-window"><span class="cassette-wheel"></span><span class="cassette-wheel"></span></div>
                     </div>
@@ -698,7 +702,7 @@
             library.innerHTML = '';
             const tracks = SONGS.filter(s => s.album === album.id);
             document.title = album.title + ' — 51music';
-            detail.innerHTML = `<a class="rewind-link" href="#">◀◀ все альбомы</a><div class="album-header"><div class="album-photo"><img src="${album.cover}" alt="Обложка: ${album.title}"><span class="belly-sticker " aria-hidden="true"></span></div><div><span class="zine-stamp king-stamp album-mark" aria-hidden="true">Burger King</span><span class="track-genre">${album.type}</span><h2>${album.title}</h2><p>51Invalidov · ${tracks.length} треков</p><button class="album-play" type="button">▶ Слушать альбом</button></div></div>`;
+            detail.innerHTML = `<a class="rewind-link" href="#">◀◀ все альбомы</a><div class="album-header"><img src="${album.cover}" alt="Обложка: ${album.title}"><div><div class="album-marks"><span class="zine-stamp king-stamp album-mark" aria-hidden="true">Burger King</span><span class="belly-sticker " aria-hidden="true"></span></div><span class="track-genre">${album.type}</span><h2>${album.title}</h2><p>51Invalidov · ${tracks.length} треков</p><button class="album-play" type="button">▶ Слушать альбом</button></div></div>`;
             detail.querySelector('button').addEventListener('click', () => {
                 pendingAutoplay = true;
                 location.hash = 'song/' + tracks[0].id;
