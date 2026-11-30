@@ -15,11 +15,11 @@
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0b0813">
+    <meta name="theme-color" content="#211711">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@800&family=Russo+One&family=Bad+Script&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Bad+Script&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -388,214 +388,103 @@
         .album-play { font:700 1rem 'PT Sans',sans-serif; cursor:pointer; background:var(--yellow); color:var(--ink); border:0; padding:12px 22px; border-radius:6px; }
         @media(max-width:480px) { .album-grid {gap:14px;} .album-card {padding:9px 9px 16px;} .album-header {grid-template-columns:105px 1fr;gap:18px;} }
 
-        /* Visual theme */
-        :root {
-            color-scheme: dark;
-            --shell: #0b0813;
-            --shell-2: #171122;
-            --label: #f7efff;
-            --ink: #f7efff;
-            --ink-soft: #bcafcc;
-            --muted: #bcafcc;
-            --yellow: #e8ff91;
-            --red: #ff95d8;
-            --edge: #ffffff24;
-        }
+
+        /* Cassette sleeve */
+        :root { color-scheme: dark; --shell: #211711; --shell-2: #32231b; --label: #fff0cc; --ink: #391e14; --ink-soft: #694539; --yellow: #ffcc45; --red: #f63d42; --muted: #e0be9c; }
         html { scroll-behavior: smooth; }
         body {
-            padding: clamp(16px, 4vw, 54px) 20px 66px;
-            font-family: Manrope, 'PT Sans', sans-serif;
-            background: radial-gradient(ellipse at 85% 0%, #291637, transparent 55%) #0b0813;
+            padding: clamp(24px, 5vw, 60px) 16px 54px;
+            background: radial-gradient(ellipse at 76% 0%, #684026 0%, transparent 60%), #211711;
         }
-        .container { max-width: 1180px; }
-        .hazard { height: 2px; pointer-events: none; background: linear-gradient(90deg,#ce79ff,#ff95d8,#e8ff91); }
+        .container { max-width: 1100px; }
+        .hazard { height: 7px; pointer-events: none; }
         .hero-label {
-            isolation: isolate;
-            overflow: hidden;
-            display: grid;
-            align-items: center;
-            grid-template-columns: 1.2fr 1fr;
-            min-height: clamp(420px, 52vw, 640px);
-            padding: clamp(30px, 5vw, 74px);
-            margin: 0 0 clamp(35px, 5vw, 66px);
-            border-radius: 30px;
-            border: 1px solid var(--edge);
-            transform: none;
-            background: linear-gradient(135deg,#241238,#100a1c 57%,#140e20);
-            box-shadow: 0 30px 95px #030206a6;
-        }
-        .hero-label::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: radial-gradient(circle at var(--light-x, 75%) var(--light-y, 48%), #a849ef59, transparent 52%),
-                        repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 5px);
-            pointer-events: none;
+            isolation: isolate; overflow: hidden; display: grid; align-items: center;
+            grid-template-columns: minmax(0,1.06fr) minmax(0,1fr); gap: clamp(20px,4vw,52px);
+            min-height: 415px; padding: clamp(24px,5vw,68px);
+            border-radius: 22px; border: 1px solid #f5bf74;
+            background: radial-gradient(circle at var(--light-x,75%) var(--light-y,35%), #fff9e8, transparent 54%), #f4dfaf;
+            transform: none; box-shadow: 0 18px 0 #100a074d, 0 28px 65px #100a0780;
         }
         .hero-label::after {
-            inset: 0;
-            z-index: -1;
-            width: auto;
-            height: auto;
-            transform: none;
-            box-shadow: none;
-            background: linear-gradient(115deg, transparent 20%, #ff71c92b 49%, transparent 70%);
-            animation: sweep 9s ease-in-out infinite alternate;
+            inset: 0; width: auto; height: auto; z-index: -1; transform: none; box-shadow: none;
+            background: repeating-linear-gradient(0deg, #6a38120c 0 1px, transparent 1px 4px);
+            pointer-events: none;
         }
-        .hero-copy { position: relative; z-index: 1; min-width: 0; container-type: inline-size; }
-        .rec-row { margin-bottom: 20px; }
-        .rec-dot { width: 10px; height: 10px; background: #ff405d; box-shadow: 0 0 16px #ff405d9c; }
-        .rec-label { color: #e5c9fb; font-size: .88rem; letter-spacing: .16em; text-transform: uppercase; }
+        .hero-copy { min-width: 0; container-type: inline-size; }
+        .rec-row { display: inline-flex; padding: 7px 12px; margin-bottom: 19px; border: 1px solid #b5292c40; border-radius: 99px; background: #fff5df; }
+        .rec-dot { width: 10px; height: 10px; box-shadow: 0 0 0 4px #f63d422b; }
+        .rec-label { color: #92252a; font-size: .88rem; letter-spacing: .07em; }
         .logo {
-            font: 800 min(5.25rem, 11vw)/1.06 Unbounded, sans-serif;
-            font-size: min(19cqi, 8.45rem);
-            letter-spacing: -.085em;
-            background: linear-gradient(105deg,#fff 8%,#f6d9ff 38%,#ec9cf3 68%,#b19cff);
-            color: transparent;
-            -webkit-background-clip: text;
-            background-clip: text;
-            filter: drop-shadow(0 0 32px #d764ff56);
-            animation: title-arrive .95s cubic-bezier(.16,1,.3,1) both;
+            font: 400 min(5.3rem,12vw)/1.02 'Russo One',sans-serif;
+            font-size: min(19cqi, 6.5rem); letter-spacing: -.045em;
+            color: #3b2117; text-shadow: 0 3px #fff7dc, 0 6px #e6ab57;
+            animation: sleeve-in .65s both;
         }
-        .tagline { font: 600 clamp(1rem,2vw,1.32rem)/1.5 Manrope, sans-serif; margin-top: 20px; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; animation: arrive .65s .16s both; }
+        .tagline { color: #634338; margin-top: 13px; }
+        .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 23px; }
         .profile-sticker, .browse-albums, .album-play {
-            position: static;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 46px;
-            padding: 10px 18px;
-            margin: 0;
-            border-radius: 999px;
-            font: 800 .9rem Manrope, sans-serif;
-            text-decoration: none;
-            transform: none;
-            transition: box-shadow .25s, transform .25s, background .25s;
+            position: static; display: inline-flex; align-items: center; justify-content: center;
+            min-height: 44px; padding: 9px 17px; margin: 0; border-radius: 999px; border: 1px solid #49291b;
+            font: 700 .95rem 'PT Sans',sans-serif; text-decoration: none; box-shadow: 0 3px #49291b;
+            transform: none; transition: translate .2s, box-shadow .2s;
         }
-        .profile-sticker { background: #ffffff10; border: 1px solid var(--edge); box-shadow: none; }
-        .browse-albums, .album-play { background: var(--yellow); color: #192018; box-shadow: 0 0 28px #e8ff9137; }
-        .profile-sticker:hover, .browse-albums:hover, .album-play:hover { transform: translateY(-3px); box-shadow: 0 8px 26px #c87cff55; }
-        .hero-art {
-            position: relative;
-            width: min(100%, 470px);
-            aspect-ratio: 1;
-            justify-self: center;
-            display: grid;
-            place-items: center;
-            animation: arrive 1s .09s both;
+        .browse-albums, .album-play { background: var(--yellow); color: #352014; }
+        .profile-sticker { background: #fff3d0; color: #42281d; }
+        .profile-sticker:hover, .browse-albums:hover, .album-play:hover { transform: none; translate: 0 -3px; box-shadow: 0 6px #49291b; }
+        .hero-art { position: relative; width: min(100%,425px); aspect-ratio: 1.32; justify-self: center; display: grid; place-items: center; }
+        .hero-cassette {
+            position: relative; width: 83%; aspect-ratio: 1.58; display: grid; place-items: center;
+            border: max(3px,.45vw) solid #332018; border-radius: 12%;
+            background: linear-gradient(180deg,#fcca50 0 19%,#f75937 19% 33%,#e7442d 33% 66%,#493021 66% 100%);
+            box-shadow: inset 0 0 0 3px #fff3ce7a, 4px 8px #392216, 10px 19px 26px #60270d6e;
+            rotate: -10deg; animation: cassette-float 4s ease-in-out infinite alternate;
         }
-        .vinyl-halo, .vinyl-halo::before, .vinyl-halo::after {
-            position: absolute;
-            inset: 0;
-            border: 1px solid #e9b9ff3d;
-            border-radius: 50%;
+        .hero-cassette::after { content: ''; position:absolute; bottom: 4%; width: 56%; height: 17%; background: #261913; clip-path: polygon(11% 0,89% 0,100% 100%,0 100%); }
+        .cassette-window {
+            display: flex; justify-content: space-between; align-items: center; width: 66%; height: 33%;
+            padding: 0 8%; border: 3px solid #321c16; border-radius: 999px; background: #613a28;
+            box-shadow: inset 0 3px 10px #220e0b;
         }
-        .vinyl-halo { box-shadow: 0 0 76px #af52f659, inset 0 0 65px #a744fa3b; transform: rotateX(23deg) rotateY(-20deg); }
-        .vinyl-halo::before, .vinyl-halo::after { content: ''; inset: -5%; border-style: dashed; }
-        .vinyl-halo::after { inset: -10%; border-style: solid; opacity: .4; }
-        .vinyl {
-            width: 89%;
-            aspect-ratio: 1;
-            position: relative;
-            display: grid;
-            place-items: center;
-            border-radius: 50%;
-            border: 1px solid #e7bcff78;
-            transform: rotateX(16deg) rotateY(-22deg);
-            background: repeating-radial-gradient(circle, transparent 0 3px,#e8c3ff47 4px,transparent 5px 7px),
-                        conic-gradient(from 25deg,#11091d,#5d3977,#120e1c,#130b1e,#87619c,#130a20,#31173c,#11091d);
-            box-shadow: 12px 25px 50px #030106a6;
+        .cassette-wheel { width: 24%; aspect-ratio: 1; border: 3px dashed #3a251b; border-radius: 50%; background: radial-gradient(circle,#452b1f 23%,#ffeac0 25%); animation: spin 8s linear infinite; }
+        .snack-sticker, .belly-sticker {
+            position: absolute; display: grid; place-items: center; border: 3px solid #fff6d7;
+            border-radius: 31%; background: #fff6d7; box-shadow: 2px 5px 0 #4d2b1c, 0 8px 14px #522a2052;
+            font-family: 'Segoe UI Emoji','Apple Color Emoji',sans-serif; font-size: clamp(26px,6vw,76px); line-height: 1;
         }
-        .vinyl::before {
-            content: '';
-            position: absolute;
-            inset: 3%;
-            border-radius: 50%;
-            background: conic-gradient(from 55deg,transparent 5%,#ea9aff55 17%,transparent 30% 52%,#e7e4ff53 63%,transparent 73%);
-            animation: spin 14s linear infinite;
-        }
-        .vinyl-label {
-            position: relative;
-            display: grid;
-            place-items: center;
-            width: 37%;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            border: 4px double #190c4077;
-            background: radial-gradient(circle at 35% 30%,#f8c7ff,#aa64ef 58%,#6c398b);
-            box-shadow: 0 0 30px #d185ff88;
-            color: #190e27;
-            font: 800 clamp(1.65rem,5vw,4rem)/1 Unbounded,sans-serif;
-            letter-spacing: -.11em;
-        }
-        .vinyl-label::after {
-            content: '';
-            position: absolute;
-            left: calc(50% - 3px);
-            top: calc(50% - 3px);
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #160e22;
-            box-shadow: 0 0 0 2px #fff8;
-        }
-        .vinyl-label span { transform: translate(-4%, -20%) rotate(-13deg); }
-        .wave { position: absolute; right: 1%; bottom: 8%; display: flex; align-items: center; gap: 4px; height: 42px; }
-        .wave i { display: block; width: 3px; height: var(--height); border-radius: 8px; background: var(--yellow); box-shadow: 0 0 10px #e8ff9180; animation: wave .92s var(--delay) ease-in-out infinite alternate; }
+        .burger-sticker { top: 0; right: 0; width: 31%; aspect-ratio: 1; rotate: 13deg; }
+        .fries-sticker { left: 0; bottom: 1%; width: 26%; aspect-ratio: .92; rotate: -13deg; }
+        .belly-sticker { right: 7%; bottom: 0; width: 34%; aspect-ratio: 1.2; rotate: 8deg; background: #fff6d7; }
+        .belly-sticker::before { content: ''; width: 90%; height: 86%; border: 2px solid #783b26; border-radius: 47% 48% 43% 47% / 62% 58% 35% 36%; background: radial-gradient(ellipse at 48% 65%,#843b27 0 4%,transparent 5%),radial-gradient(ellipse at 35% 20%,#ffdbb0,#ef9d66 65%,#c66a46); box-shadow: inset 0 -7px #9d43282e; }
+        .belly-sticker::after { content: ''; position: absolute; bottom: 14%; width: 76%; height: 18%; border-top: 1px solid #813f2a; border-radius: 50%; }
         #view-list.album-open .hero-label { display: none; }
-        .library-heading { font: 800 clamp(1.55rem,4vw,2.65rem)/1.2 Unbounded,sans-serif; letter-spacing: -.055em; }
         #albumLibrary { scroll-margin-top: 22px; }
-        .album-grid { gap: clamp(12px,2.5vw,32px); }
+        .library-heading { font-size: clamp(1.55rem,4vw,2.45rem); }
+        .album-grid { gap: clamp(12px,3vw,32px); }
         .album-card, .album-card:nth-child(2) {
-            position: relative;
-            overflow: hidden;
-            padding: clamp(9px,1.6vw,19px);
-            border: 1px solid var(--edge);
-            border-radius: 22px;
-            background: linear-gradient(150deg,#281b35,#14101e 70%);
-            transform: none;
-            box-shadow: 0 18px 45px #03020670;
-            transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;
-            animation: arrive .64s both;
+            border-radius: 14px; border: 1px solid #e7b56d; padding: clamp(10px,1.8vw,20px);
+            box-shadow: 0 6px #a16a3b, 0 15px 35px #170b0a70; transform: none;
+            animation: sleeve-in .55s both;
         }
-        .album-card:nth-child(2) { animation-delay: .1s; }
-        .album-card:hover, .album-card:focus-visible {
-            transform: translateY(-7px);
-            border-color: #d8a2ff9c;
-            box-shadow: 0 25px 55px #ad55e532;
-        }
-        .album-art { overflow: hidden; display: block; border-radius: 13px; }
-        .album-card img { border-radius: 0; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+        .album-card:nth-child(2) { animation-delay: .08s; }
+        .album-card:hover { transform: translateY(-5px); }
+        .album-art { display: block; overflow: hidden; border-radius: 7px; }
+        .album-card img { transition: transform .35s; }
         .album-card:hover img { transform: scale(1.045); }
-        .album-card h3 { font-family: Unbounded,sans-serif; letter-spacing: -.04em; overflow-wrap: anywhere; }
-        .album-card p { margin-bottom: 4px; }
-        .album-header, .cassette-insert, .note-page, .track-row {
-            border: 1px solid var(--edge);
-            background: linear-gradient(145deg,#251832,#14101e 75%);
-            border-radius: 20px;
-            box-shadow: 0 12px 36px #0005;
-        }
-        .album-header { padding: clamp(15px,3vw,32px); animation: arrive .55s both; }
-        .album-header img, .insert-photo { border: 1px solid var(--edge); border-radius: 13px; background: #fff1; transform: none; }
-        .track-row { transform: none; transition: transform .25s, border-color .25s; }
-        .track-row:hover, .track-row:focus-visible { transform: translateY(-3px); border-color: #d8a2ff9c; }
-        .track-thumb, .mini-cover { border: 1px solid var(--edge); border-radius: 9px; }
-        .washi-tape { display: none; }
-        .transport { border-radius: 15px; }
-        .soundcloud-link { color: #25102b; }
-        .mini-player { background: #161020ed; backdrop-filter: blur(18px); border-top-color: var(--edge); }
-        .toast { background: var(--yellow); color: #192018; }
-        @keyframes arrive { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
-        @keyframes title-arrive { from { opacity: 0; translate: 0 22px; scale: .96; filter: blur(10px); } }
-        @keyframes sweep { from { transform: translateX(-65%); } to { transform: translateX(65%); } }
-        @keyframes wave { from { scale: 1 .28; } to { scale: 1 1; } }
+        .album-card h3 { overflow-wrap: anywhere; }
+        .track-row, .note-page { border-radius: 10px; }
+        .album-header, .cassette-insert { border: 1px solid #a9774c80; border-radius: 16px; }
+        .album-header { background: var(--shell-2); padding: clamp(12px,3vw,30px); }
+        .track-tag, .note-page h3 { color: #9c2829; }
+        .soundcloud-link { background: #a6292a; }
+        .mini-player { background: #32231bef; backdrop-filter: blur(12px); }
+        :focus-visible { outline: 2px solid #b5292c; outline-offset: 3px; }
+        @keyframes sleeve-in { from { opacity: 0; translate: 0 12px; } }
+        @keyframes cassette-float { to { translate: 0 -8px; rotate: -7deg; } }
         @media (max-width: 700px) {
-            .hero-label { grid-template-columns: 1fr; gap: 22px; min-height: 0; border-radius: 22px; }
-            .hero-art { width: min(80%, 310px); margin-bottom: 10px; }
-            .album-card h3 { font-size: clamp(.8rem, 3.5vw, 1.25rem); }
-            .album-card p { font-size: .9rem; }
+            .hero-label { grid-template-columns: minmax(0,1fr); min-height: 0; }
+            .hero-art { width: min(92%,350px); margin-top: 10px; }
+            .album-card h3 { font-size: clamp(.83rem,3.55vw,1.3rem); }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -618,9 +507,12 @@
                     </div>
                 </div>
                 <div class="hero-art" aria-hidden="true">
-                    <div class="vinyl-halo"></div>
-                    <div class="vinyl"><div class="vinyl-label"><span>51</span></div></div>
-                    <div class="wave"><i style="--height:10px;--delay:0.00s"></i><i style="--height:23px;--delay:-0.17s"></i><i style="--height:38px;--delay:-0.34s"></i><i style="--height:24px;--delay:-0.51s"></i><i style="--height:34px;--delay:-0.68s"></i><i style="--height:14px;--delay:-0.85s"></i><i style="--height:25px;--delay:-1.02s"></i><i style="--height:12px;--delay:-1.19s"></i></div>
+                    <div class="hero-cassette">
+                        <div class="cassette-window"><span class="cassette-wheel"></span><span class="cassette-wheel"></span></div>
+                    </div>
+                    <span class="snack-sticker burger-sticker">🍔</span>
+                    <span class="snack-sticker fries-sticker">🍟</span>
+                    <span class="belly-sticker"></span>
                 </div>
             </header>
             <div id="albumLibrary" tabindex="-1"></div><div id="albumDetail"></div><div class="song-list" id="songList"></div>
