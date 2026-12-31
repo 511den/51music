@@ -529,6 +529,58 @@
         #guide .chosen { background:#ffdf92; box-shadow:inset 4px 0 #af3124; }
         #guide a, .lyrics-text a { color:#962a1a; text-decoration:underline dotted; text-underline-offset:3px; font-weight:700; }
         #guide a:hover, .lyrics-text a:hover { text-decoration-style:solid; }
+
+        #view-list.album-open #openGuide { display:none; }
+        #openGuide { background:#ffce55; color:#392419; border:2px solid #402317; box-shadow:0 3px #160e07; }
+        #guide { width:min(640px,95vw); max-height:86vh; max-height:86dvh; border:2px solid #4d291a; box-shadow:0 24px 80px #15090099; background:#ead2a2; }
+        #guide header { z-index:2; background:#352017; color:#ffdf93; border-bottom:5px solid #f25332; }
+        #guide header button { background:#ffce55; color:#31190e; flex-shrink:0; }
+        #guide article, #guide aside { padding:clamp(10px,3vw,20px); }
+        #guide section { padding:clamp(14px,3vw,24px); background:#fff5da; border:1px solid #cdad76; border-radius:14px; box-shadow:0 3px #b78a53; }
+        #guide section + section { margin-top:14px; }
+        #guide h3 { font-size:clamp(1.1rem,4vw,1.55rem); }
+        #guide section h3::before { content:''; display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:10px; background:#e7442d; box-shadow:0 0 0 3px #f6d5aa; }
+        #guide .chosen { background:#fff0bd; border-color:#ae4022; }
+        #guide .quote-link { display:block; margin-top:12px; padding:12px 14px; background:#f6dfac; border-left:4px solid #ad3923; border-radius:0 10px 10px 0; color:#602819; font-weight:400; white-space:pre-line; }
+        #guide .quote-link:hover { background:#ffcf63; }
+        #guide aside .lyrics-text { background:#fff5da; padding:16px; border-radius:12px; margin:14px 0; }
+        .lyrics-text mark { color:inherit; background:#ffce59; box-shadow:0 0 0 2px #ffce59; }
+        .top-row { grid-template-columns:minmax(160px,30%) minmax(0,1fr); gap:clamp(16px,3vw,32px); }
+        .track-info, .note-page, .transport { min-width:0; overflow-wrap:anywhere; }
+        .transport { container-type:inline-size; padding:16px; border:1px solid #694431; border-radius:19px; background:linear-gradient(#2c1c14,#1e130e); box-shadow:inset 0 2px 6px #10070080; }
+        .player { display:grid; grid-template-columns:1fr 44px 58px 44px 1fr; gap:10px; justify-items:center; }
+        .player-main { grid-column:1/-1; grid-row:1; width:100%; padding:6px 0; }
+        .player .reel { grid-column:1; grid-row:2; justify-self:start; }
+        #prevBtn { grid-column:2; grid-row:2; }
+        .player .play-btn { grid-column:3; grid-row:2; width:56px; height:56px; border-radius:50%; background:#ffce52; border:2px solid #ffe6a4; box-shadow:0 4px #a3501d; }
+        .player .play-btn svg { fill:#392013; width:26px; height:26px; }
+        #nextBtn { grid-column:4; grid-row:2; }
+        .player .nav-btn { width:44px; height:44px; border-radius:50%; background:#ffffff13; }
+        .player .volume-control { grid-column:5; grid-row:2; display:flex; justify-self:end; min-width:0; width:100%; justify-content:flex-end; }
+        .volume-slider { width:min(64px,55%); min-width:0; }
+        .volume-btn { flex:none; }
+        .progress-track { touch-action:none; border-radius:10px; background:#79563d; }
+        .progress-track::before { content:''; position:absolute; inset:-14px 0; }
+        .progress-track .progress-thumb { opacity:1; width:14px; height:14px; border-radius:50%; background:#fff3ca; box-shadow:0 0 0 3px #ffbd4255; }
+        .time { color:#ffe5ba; font-size:.84rem; }
+        @container (max-width:390px) { .player .volume-slider { display:none; } }
+        @container (max-width:260px) {
+            .player { grid-template-columns:44px 58px 44px 36px; gap:6px; justify-content:center; }
+            .player .reel { display:none; }
+            #prevBtn { grid-column:1; } .player .play-btn { grid-column:2; } #nextBtn { grid-column:3; }
+            .player .volume-control { grid-column:4; }
+        }
+        @media(max-width:700px) {
+            .top-row, .liner-notes { grid-template-columns:minmax(0,1fr); }
+            .cassette-insert { padding:16px 12px; }
+            .insert-photo { width:min(64%,220px); padding:7px 7px 22px; }
+            .track-title { font-size:clamp(1.3rem,6vw,2rem); }
+            .transport { padding:12px 9px; }
+            .action-row { gap:8px; }
+            .action-row > * { flex:1 1 auto; text-align:center; }
+            .mini-controls { gap:3px; }
+            .mini-player { padding:10px 10px calc(10px + env(safe-area-inset-bottom)); gap:8px; }
+        }
     </style>
 </head>
 <body>
@@ -536,11 +588,11 @@
     <dialog id="guide" aria-labelledby="guideTitle">
         <header><h2 id="guideTitle">Справочник жирности</h2><button aria-label="Закрыть">×</button></header>
         <article></article>
-        <aside hidden><h3>Жирный пидор</h3><blockquote></blockquote><a href="#guide-angry">К определению</a></aside>
+        <aside hidden><div class="lyrics-text"></div><a href="#guide-angry">К определению</a></aside>
     </dialog>
     <div class="container">
-        <button id="openGuide" aria-haspopup="dialog">Справочник жирности</button>
         <div id="view-list" class="view">
+            <button id="openGuide" aria-haspopup="dialog">Справочник жирности</button>
             <header class="hero-label">
 
                 <div class="hero-copy">
@@ -678,6 +730,8 @@
             document.getElementById('backLink').href = '#album/' + SONGS[idx].album;
             renderSongView(SONGS[idx]);
             loadTrack(idx);
+            const line = document.querySelector('#songCard mark');
+            if (line) requestAnimationFrame(() => line.scrollIntoView({block:'center'}));
         }
 
         function gotoRelative(delta) {
@@ -804,32 +858,57 @@
             section.querySelector('h3').textContent = title;
             section.querySelector('p').textContent = description;
             if (id === 'angry') {
-                section.insertAdjacentHTML('beforeend', '<a href="#guide-verse">Вот как его описывает песня «Жирный пидор»</a>');
+                section.insertAdjacentHTML('beforeend', '<strong>Из песни «Жирный пидор»</strong>');
+                for (const part of ['intro', 'verse']) {
+                    const quote = document.createElement('a');
+                    quote.href = '#song/2/lines/' + part;
+                    quote.className = 'quote-link';
+                    quote.textContent = part === 'intro'
+                        ? 'всегда со жрачкой и носит наличку\nон купил мне бургер на том фудкорте\nон был туповат и еще очень жирный\nжирный жирный зачем диету бросил да мать такая дура позволила тебе разжиреть в маке'
+                        : 'Он очень жирный,тупейший мудила,\nЕго увлечение - жрать в бургер кинге\nФудкортный король, планы на выходные:\nНабить пузо тем, на что хватит налички';
+                    section.append(quote);
+                }
             }
             guide.querySelector('article').append(section);
         }
+        function verseRange(lyrics, part) {
+            const start = lyrics.indexOf(part === 'intro' ? 'всегда со жрачкой' : 'Он очень жирный');
+            if (start < 0) return null;
+            const lines = lyrics.slice(start).split('\n').slice(0, part === 'intro' ? 6 : 4);
+            return { start, text: lines.join('\n') };
+        }
+
+        function songText(lyrics, part) {
+            const range = verseRange(lyrics, part);
+            if (!range) return linkedLyrics(lyrics);
+            return linkedLyrics(lyrics.slice(0, range.start)) +
+                '<mark>' + linkedLyrics(range.text) + '</mark>' +
+                linkedLyrics(lyrics.slice(range.start + range.text.length));
+        }
+
         function showGuide(id) {
             if (!guide.open) guide.showModal();
-            const verse = id === 'guide-verse';
-            guide.querySelector('article').hidden = verse;
+            const part = id.startsWith('song/2/lines/') ? id.split('/').pop() : '';
+            guide.querySelector('article').hidden = Boolean(part);
             const excerpt = guide.querySelector('aside');
-            excerpt.hidden = !verse;
-            if (verse) {
-                const lyrics = SONGS.find(song => song.id === 2)?.lyrics_cover || '';
-                const start = lyrics.indexOf('Он очень жирный');
-                excerpt.querySelector('blockquote').innerHTML = start < 0
-                    ? 'Текст пока недоступен.'
-                    : linkedLyrics(lyrics.slice(start).split('\n').slice(0, 4).join('\n'));
+            excerpt.hidden = !part;
+            document.getElementById('guideTitle').textContent = part ? 'Жирный пидор' : 'Справочник жирности';
+            if (part) {
+                const song = SONGS.find(song => song.id === 2);
+                excerpt.querySelector('.lyrics-text').innerHTML = song ? songText(song.lyrics_cover, part) : 'Текст загружается…';
             }
             guide.querySelectorAll('section').forEach(section => {
                 section.classList.toggle('chosen', section.id === id);
             });
-            const target = document.getElementById(id);
-            guide.scrollTop = target ? target.offsetTop - guide.querySelector('header').offsetHeight : 0;
+            const target = part ? excerpt.querySelector('mark') : document.getElementById(id);
+            guide.scrollTop = 0;
+            if (target) {
+                guide.scrollTop = target.getBoundingClientRect().top - guide.querySelector('header').getBoundingClientRect().bottom - 14;
+            }
             guide.querySelector('button').focus({preventScroll:true});
         }
         document.addEventListener('click', event => {
-            const link = event.target.closest('a[href^="#guide-"]');
+            const link = event.target.closest('a[href^="#guide-"], .quote-link');
             if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
             event.preventDefault();
             showGuide(link.hash.slice(1));
@@ -845,7 +924,8 @@
             const scLink = song.soundcloud
                 ? `<a href="${song.soundcloud}" target="_blank" class="soundcloud-link">🎧 слушать на SoundCloud</a>`
                 : `<span class="soundcloud-link soundcloud-link-disabled">🎧 пока без SoundCloud</span>`;
-            const coverLyrics = linkedLyrics(song.lyrics_cover);
+            const part = location.hash.match(/^#song\/2\/lines\/(intro|verse)$/)?.[1];
+            const coverLyrics = part ? songText(song.lyrics_cover, part) : linkedLyrics(song.lyrics_cover);
             const originalLyrics = linkedLyrics(song.lyrics_original);
             const plays = getPlayCount(song.id);
 
@@ -895,7 +975,7 @@
                                             <svg class="icon-vol-on" viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-.77-3.37-2-4.47v8.94c1.23-1.1 2-2.7 2-4.47zM14.5 3.23v2.06c2.89 1.06 5 3.9 5 7.21s-2.11 6.15-5 7.21v2.06c4.01-1.09 7-4.77 7-9.27s-2.99-8.18-7-9.27z"/></svg>
                                             <svg class="icon-vol-off" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-.77-3.37-2-4.47v2.53l1.93 1.93c.05-.32.07-.64.07-1.99zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.83-7-8.77v2.06c2.89 1.06 5 3.9 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
                                         </button>
-                                        <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1">
+                                        <input type="range" class="volume-slider" aria-label="Громкость" min="0" max="1" step="0.01" value="1">
                                     </div>
                                 </div>
                             </div>
