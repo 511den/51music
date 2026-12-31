@@ -1,4 +1,4 @@
-const CACHE = '51music-v15-centered-stickers';
+const CACHE = '51music-v16-glossary';
 const ASSETS = [
   'index.html',
   'songs.html',
