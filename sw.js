@@ -1,4 +1,4 @@
-const CACHE = '51music-v16-glossary';
+const CACHE = '51music-v17-mobile-deck';
 const ASSETS = [
   'index.html',
   'songs.html',
