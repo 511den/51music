@@ -517,11 +517,29 @@
         .insert-photo > .kfc-stamp { position: absolute; right: -6px; bottom: 10px; }
         .track-info > .fat-stamp { align-self: flex-start; margin: 15px 5px 4px; }
         .mini-cover { box-shadow: 2px 2px #ac2f2a, 4px 4px #e8ad44; }
+        #openGuide { display:block; margin:0 0 18px auto; padding:9px 18px; border-radius:24px; border:1px solid #e5b573; background:#392419; color:#ffe5af; font:700 1rem 'PT Sans',sans-serif; cursor:pointer; }
+        #guide { position:fixed; margin:auto; width:min(580px,94vw); max-height:82dvh; border:0; border-radius:18px; background:#fff0cc; color:#391e14; overscroll-behavior:contain; }
+        #guide::backdrop { background:#180e0ac9; }
+        #guide header { position:sticky; top:0; background:#ffcf56; display:flex; align-items:center; justify-content:space-between; padding:12px 18px; gap:10px; }
+        #guide h2, #guide h3 { font:400 1.24rem 'Russo One',sans-serif; }
+        #guide button { background:#392419; color:#fff0cc; border:0; border-radius:50%; width:38px; height:38px; flex:none; font-size:24px; cursor:pointer; }
+        #guide section, #guide aside { padding:20px; border-bottom:1px dashed #b88e60; line-height:1.55; }
+        #guide p, #guide blockquote { margin:8px 0; }
+        #guide blockquote { white-space:pre-line; }
+        #guide .chosen { background:#ffdf92; box-shadow:inset 4px 0 #af3124; }
+        #guide a, .lyrics-text a { color:#962a1a; text-decoration:underline dotted; text-underline-offset:3px; font-weight:700; }
+        #guide a:hover, .lyrics-text a:hover { text-decoration-style:solid; }
     </style>
 </head>
 <body>
     <div class="hazard"></div>
+    <dialog id="guide" aria-labelledby="guideTitle">
+        <header><h2 id="guideTitle">Справочник жирности</h2><button aria-label="Закрыть">×</button></header>
+        <article></article>
+        <aside hidden><h3>Жирный пидор</h3><blockquote></blockquote><a href="#guide-angry">К определению</a></aside>
+    </dialog>
     <div class="container">
+        <button id="openGuide" aria-haspopup="dialog">Справочник жирности</button>
         <div id="view-list" class="view">
             <header class="hero-label">
 
@@ -745,13 +763,90 @@
         }
 
         // ---------- song detail view ----------
+
+        const guide = document.getElementById('guide');
+        const entries = [
+            ['bubble', 'Пузырь', /пузыр(?:ь|я|ю|ём|ем|е|и|ей|ям|ями|ях)/iu,
+                'Жирный настолько, что округлый, как пузырь или шар. У него дохуя денег, и примерно в 100% случаев все деньги ему даёт мама. Он их все спускает на еду. Жрёт дохуя и без конца, поэтому и жирный. Может быть наглым. Всегда думает, что он ахуеть какой важный, хвастается деньгами и тратит их впустую.'],
+            ['fatty', 'Жиробас', /жиробас(?:ами|ах|ам|ов|ом|а|у|е|ы)?/iu,
+                'Пиздец жирный чувачок такой, ну и всё.'],
+            ['angry', 'Жирный пидор', /жирн(?:ый|ого|ому|ым|ом|ые|ых|ыми)[\s,–—-]+пидор(?:ами|ах|ам|ов|ом|а|у|е|ы)?/iu,
+                'Жирное хуйло, наглый, ахуевший и злой долбоёб. Отличается от пузыря только тем, что злой, ахуевший долбоёб.'],
+            ['belly', 'Набивать пузо', /наб(?:ивать|ить|ил[аио]?|ивал[аио]?|ивай(?:те)?|иваю|ивает|ивают|иваешь|иваем|иваете|ью|ьёшь|ьешь|ь[её]т|ьют|ей(?:те)?)\s+пузо/iu,
+                'Нажраться настолько, что пузо полностью заполняется едой.']
+        ];
+        const terms = new RegExp('(?<![\\p{L}\\p{N}_])(?:' +
+            entries.map(entry => '(' + entry[2].source + ')').join('|') +
+            ')(?![\\p{L}\\p{N}_])', 'giu');
+
+        function linkedLyrics(value) {
+            if (!value) return '<span class="lyrics-empty">текст скоро появится</span>';
+            const box = document.createElement('div');
+            let offset = 0;
+            for (const match of value.matchAll(terms)) {
+                box.append(value.slice(offset, match.index));
+                const link = document.createElement('a');
+                const entry = entries[match.slice(1).findIndex(Boolean)];
+                link.href = '#guide-' + entry[0];
+                link.textContent = match[0];
+                link.title = 'Справочник · ' + entry[1];
+                box.append(link);
+                offset = match.index + match[0].length;
+            }
+            box.append(value.slice(offset));
+            return box.innerHTML;
+        }
+
+        for (const [id, title, , description] of entries) {
+            const section = document.createElement('section');
+            section.id = 'guide-' + id;
+            section.innerHTML = '<h3></h3><p></p>';
+            section.querySelector('h3').textContent = title;
+            section.querySelector('p').textContent = description;
+            if (id === 'angry') {
+                section.insertAdjacentHTML('beforeend', '<a href="#guide-verse">Вот как его описывает песня «Жирный пидор»</a>');
+            }
+            guide.querySelector('article').append(section);
+        }
+        function showGuide(id) {
+            if (!guide.open) guide.showModal();
+            const verse = id === 'guide-verse';
+            guide.querySelector('article').hidden = verse;
+            const excerpt = guide.querySelector('aside');
+            excerpt.hidden = !verse;
+            if (verse) {
+                const lyrics = SONGS.find(song => song.id === 2)?.lyrics_cover || '';
+                const start = lyrics.indexOf('Он очень жирный');
+                excerpt.querySelector('blockquote').innerHTML = start < 0
+                    ? 'Текст пока недоступен.'
+                    : linkedLyrics(lyrics.slice(start).split('\n').slice(0, 4).join('\n'));
+            }
+            guide.querySelectorAll('section').forEach(section => {
+                section.classList.toggle('chosen', section.id === id);
+            });
+            const target = document.getElementById(id);
+            guide.scrollTop = target ? target.offsetTop - guide.querySelector('header').offsetHeight : 0;
+            guide.querySelector('button').focus({preventScroll:true});
+        }
+        document.addEventListener('click', event => {
+            const link = event.target.closest('a[href^="#guide-"]');
+            if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            showGuide(link.hash.slice(1));
+        });
+        document.getElementById('openGuide').onclick = () => showGuide('');
+        guide.querySelector('button').onclick = () => guide.close();
+        function openLinkedGuide() {
+            if (location.hash.startsWith('#guide-')) showGuide(location.hash.slice(1));
+        }
+
         function renderSongView(song) {
             const cover = song.cover || DEFAULT_COVER;
             const scLink = song.soundcloud
                 ? `<a href="${song.soundcloud}" target="_blank" class="soundcloud-link">🎧 слушать на SoundCloud</a>`
                 : `<span class="soundcloud-link soundcloud-link-disabled">🎧 пока без SoundCloud</span>`;
-            const coverLyrics = song.lyrics_cover || '<span class="lyrics-empty">текст скоро появится</span>';
-            const originalLyrics = song.lyrics_original || '<span class="lyrics-empty">текст скоро появится</span>';
+            const coverLyrics = linkedLyrics(song.lyrics_cover);
+            const originalLyrics = linkedLyrics(song.lyrics_original);
             const plays = getPlayCount(song.id);
 
             document.title = song.title + ' — 51music';
@@ -1025,6 +1120,7 @@
         });
 
         window.addEventListener('keydown', (e) => {
+            if (guide.open) return;
             const tag = (document.activeElement && document.activeElement.tagName) || '';
             if (tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable)) return;
             if (currentIndex === -1) return;
@@ -1040,7 +1136,7 @@
 
         fetch('songs.json')
             .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-            .then(data => { SONGS = data; router(); })
+            .then(data => { SONGS = data; router(); openLinkedGuide(); })
             .catch(err => {
                 console.error('Не удалось загрузить songs.json:', err);
                 setActiveView('list');
